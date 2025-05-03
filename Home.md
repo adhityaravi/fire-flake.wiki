@@ -84,7 +84,7 @@ nix profile install github:nix-community/home-manager
 
 ## Usage
 
-Currently only `home-manager` relatedd stuff is being developed. And I plan to add 2 profiles out-of-the-box: 
+Currently only `home-manager` related stuff is being developed. And I plan to add 2 profiles out-of-the-box: 
 
 * `default` — A general-purpose development environment with Neovim, Git, and other tools
 * `omamori` — A very niche profile for my work which will be built on top of the default profile
@@ -112,7 +112,7 @@ The `--impure` flag is necessary because the `home-manager` command needs to acc
 
 ---
 
-## 📚 fire-flake Moules 
+## 📚 fire-flake Modules (default)
 
 * [Neovim](./Neovim)
 * [Git](./Git)
