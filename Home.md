@@ -1,5 +1,3 @@
-# fire-flake Wiki
-
 `fire-flake` is a **modular, opinionated Nix flake** tailored for software development environments (SDEs). It is not designed to be minimal or lightweight—instead, the focus is on delivering a **feature-rich, developer-optimized setup** that provides tools, integrations, and automation out of the box.
 
 This wiki documents the design, structure, and usage of the fire-flake system, along with guides and configuration tips for its key components.

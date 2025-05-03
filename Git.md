@@ -1,6 +1,3 @@
-
-## Git
-
 This is an **pilot module** within the `fire-flake` system, providing basic Git configuration via [Home Manager](https://nix-community.github.io/home-manager/). While it is currently available for use, it is not expected to add significant value in its current form due to the following reasons:
 
 1. **Git is already required** to use fire-flake (e.g., for fetching flakes).
