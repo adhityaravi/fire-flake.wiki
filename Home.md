@@ -89,7 +89,7 @@ nix profile install github:nix-community/home-manager
 Currently only `home-manager` relatedd stuff is being developed. And I plan to add 2 profiles out-of-the-box: 
 
 * `default` — A general-purpose development environment with Neovim, Git, and other tools
-* `omamori` — A very niche profile for my work which will be built on top top of the default profile
+* `omamori` — A very niche profile for my work which will be built on top of the default profile
 
 To use fire-flake, you need to clone the repository using
 

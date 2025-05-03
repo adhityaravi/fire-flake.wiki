@@ -2,6 +2,7 @@
 # Neovim
 
 Neovim configured with feature-rich plugins and a focus on usability. This setup is designed to be beginner-friendly while still providing advanced features for experienced users. I plan to add some specalized plugins for my specific use with an opt-out option.
+
 ---
 
 ## ✨ Plugin Groups
