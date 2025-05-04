@@ -1,4 +1,61 @@
-Neovim configured with feature-rich plugins and a focus on usability. This setup is designed to be beginner-friendly while still providing advanced features for experienced users. I plan to add some specalized plugins for my specific use with an opt-out option.
+Neovim configured to be beatiful with feature-rich plugins and a focus on usability. This setup is designed to be beginner-friendly while still providing advanced features for experienced users. 
+
+Right off the bat, this setup doesnt use any dynamic package managers to install packages but rather. Maybe this is already clear from the philosophy behind `flakes` - This is to make sure the config is entirely declarative and **pure** according to `nix`. So similar to other modern Neovim configs, you can update the upstream to update all the plugins but unsimilar to others, you have to do it via Nix Home-Manager.  
+
+That said, I use the `import` functionality of [`lazy.nvim`](https://github.com/folke/lazy.nvim) to lazy load the plugins. So `lazy.nvim` can be used to add your own flavors without having to wait for upstream changes. This, ofcourse, means you main these and not `fire-flake`. 
+
+Some cool and well-maintained Neovim configs that inspire me - 
+
+- [NvChad](https://nvchad.com/)
+- [LazyVim](https://www.lazyvim.org/)
+- [AstroNvim](https://astronvim.com/)
+- [LunarVim](https://www.lunarvim.org/)
+
+
+I plan to add some specalized plugins for my work (TBD) with an opt-out option. 
+
+Also, I am relatively new to lua and neovim, (and actually the nix ecosystem) so I am still learning the ropes. I am learning by doing, so I cant claim (yet) that the plugis or how its implemented is performant. But that's the plan.
+
+---
+
+## 🧩 Design Decisions
+
+* Lazy  load plugins where possible to reduce startup time. (WIP)
+* Expose plugins and configurations in the `home.nix` file for user customization.
+* Start big and trim down later. So while it might seem bloated, I plan to remove plugins that are not useful or are too heavy.
+* Some plugins intentionally overlap in functionality (e.g., Spectre vs. Telescope's grep) to allow flexibility and tool specialization.
+* Initially considered [Codeium](https://github.com/Exafunction/codeium.vim) and [Windsurf](https://github.com/nicholasbishop/windsurf.vim) for AI features but they were less stable or cumbersome to configure — defaulted to Copilot for now.
+* [which-key.nvim](https://github.com/folke/which-key.nvim) is preferred over [mini.clue](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-clue.md) due to its beginner-friendly interface, although many recommend mini.clue for performance and minimalism. Both are available but only which-key is exposed in the profile for now.
+
+---
+
+## 🧩 Nix Configuration
+
+`home.nix` user profile allows customization of the default neovim setup:
+
+```nix
+# Neovim
+custom.neovim = {
+  enable = true;
+
+  # Example: Add extra plugins
+  extraPlugins = with pkgs.vimPlugins; [
+   catppuccin-nvim
+  ];
+
+  # Example: Add extra Lua config
+  extraLuaConfig = ''
+   vim.cmd("colorscheme catppuccin")
+   require("catppuccin").setup({})
+  '';
+};
+```
+
+The module can be imported and configured in the `home.nix` under the profile directory in the user profile path [`/profile/user/`](https://github.com/adhityaravi/fire-flake/tree/main/fire-flake/profiles/users)
+
+While this is a flexibility I want to have, I only intend to use it for enabling or disabling plugins provided by the fire-flake flavored neovim setup. So that, the same module can be used with different setups for different profiles. 
+
+But, it still allows entire neovim configurations from home.nix. But no one sane will do it, rather use a package manager like `lazy.nvim` (comes with fire-flake) to do it if you need personilizations that upstream doesnt provide.
 
 ---
 
@@ -10,16 +67,12 @@ Neovim configured with feature-rich plugins and a focus on usability. This setup
 * [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)
 * [mini.nvim](https://github.com/echasnovski/mini.nvim)
 
----
-
 ### 🧠 UX Enhancements
 
 * [which-key.nvim](https://github.com/folke/which-key.nvim)
 * [noice.nvim](https://github.com/folke/noice.nvim)
 * [hydra.nvim](https://github.com/anuvyklack/hydra.nvim)
 * [auto-save.nvim](https://github.com/okuuva/auto-save.nvim)
-
----
 
 ### 🎨 UI Components
 
@@ -30,8 +83,6 @@ Neovim configured with feature-rich plugins and a focus on usability. This setup
 * [bufferline.nvim](https://github.com/akinsho/bufferline.nvim)
 * [smart-splits.nvim](https://github.com/mrjones2014/smart-splits.nvim)
 * [leap.nvim](https://github.com/ggandor/leap.nvim)
-
----
 
 ### 🎨 Themes
 
@@ -49,15 +100,11 @@ Neovim configured with feature-rich plugins and a focus on usability. This setup
 * [monokai-pro.nvim](https://github.com/loctvl842/monokai-pro.nvim)
 * [cyberdream.nvim](https://github.com/scottmckendry/cyberdream.nvim)
 
----
-
 ### 🌈 Syntax Highlighting
 
 * [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
 
 Language support enabled for: `bash`, `go`, `python`, `terraform`, `nix`, `lua`, `json`, `yaml`, `markdown`.
-
----
 
 ### 🧠 LSP Support
 
@@ -65,8 +112,6 @@ Language support enabled for: `bash`, `go`, `python`, `terraform`, `nix`, `lua`,
 * [mason.nvim](https://github.com/williamboman/mason.nvim)
 * [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim)
 * [lspkind.nvim](https://github.com/onsails/lspkind.nvim)
-
----
 
 ### ⚡ Autocompletion
 
@@ -79,8 +124,6 @@ Language support enabled for: `bash`, `go`, `python`, `terraform`, `nix`, `lua`,
 
 Provides AI-assisted suggestions and standard autocomplete.
 
----
-
 ### 🔍 Search & Navigation
 
 * [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
@@ -89,13 +132,9 @@ Provides AI-assisted suggestions and standard autocomplete.
 * [nvim-spectre](https://github.com/nvim-pack/nvim-spectre)
 * [grapple.nvim](https://github.com/cbochs/grapple.nvim)
 
----
-
 ### 🗂️ File Explorer
 
 * [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua)
-
----
 
 ### 🧪 Debugging & Testing
 
@@ -108,8 +147,6 @@ Provides AI-assisted suggestions and standard autocomplete.
 * [neotest-python](https://github.com/nvim-neotest/neotest-python)
 * [neotest-plenary](https://github.com/nvim-neotest/neotest-plenary)
 * [nvim-bqf](https://github.com/kevinhwang91/nvim-bqf)
-
----
 
 ### 🧬 Git Integration
 
@@ -158,7 +195,7 @@ vim.g.maplocalleader = " "
 | `<leader>bl`      | Move buffer right  |
 | `<leader>bh`      | Move buffer left   |
 
-#### 🤖 Copilot
+#### 🤖 AI Assistant
 
 | Key          | Action          |
 | ------------ | --------------- |
@@ -166,7 +203,7 @@ vim.g.maplocalleader = " "
 | `<leader>ad` | Copilot Disable |
 | `<leader>as` | Copilot Status  |
 
-#### 🧬 Git & GitHub
+#### 🧬 Git
 
 | Key           | Action                  |
 | ------------- | ----------------------- |
@@ -198,7 +235,7 @@ vim.g.maplocalleader = " "
 | `<leader>bk`  | Move buffer up      |
 | `<leader>bj`  | Move buffer down    |
 
-#### 🔭 Telescope
+#### 🔭 Fuzzy Finder
 
 | Key          | Action                 |
 | ------------ | ---------------------- |
@@ -212,6 +249,7 @@ vim.g.maplocalleader = " "
 | `<leader>fm` | Jump to mark           |
 | `<leader>fp` | Projects               |
 | `<leader>fs` | Grapple tags           |
+| `<leader>fz` | Colorschemes           |
 | `<leader>ft` | Symbols (Treesitter)   |
 
 #### 🧠 LSP
@@ -227,7 +265,6 @@ vim.g.maplocalleader = " "
 
 | Key               | Action               |
 | ----------------- | -------------------- |
-| `<leader>tc`      | Toggle Theme         |
 | `<leader>tt`      | Toggle Terminal      |
 | `<Esc>` (in term) | Terminal Normal Mode |
 | `<leader>tp`      | Toggle Copilot       |
@@ -244,7 +281,7 @@ vim.g.maplocalleader = " "
 | `<leader>qp` | Previous Quickfix item  |
 | `<leader>qq` | Diagnostics to Quickfix |
 
-#### 🐞 Debugging (DAP + Neotest)
+#### 🐞 Debugging
 
 | Key          | Action               |
 | ------------ | -------------------- |
@@ -258,7 +295,7 @@ vim.g.maplocalleader = " "
 | `<leader>do` | Open Test Output     |
 | `<leader>ds` | Toggle Test Summary  |
 
-#### 🔁 Find & Replace (Spectre)
+#### 🔁 Find & Replace
 
 | Key          | Action                    |
 | ------------ | ------------------------- |
@@ -290,43 +327,29 @@ Refer to each plugin's documentation for advanced configuration and troubleshoot
 
 ---
 
-## 🧩 Design Decisions
+## 🧩 Roadmap
 
-* Some plugins intentionally overlap in functionality (e.g., Spectre vs. Telescope's grep) to allow flexibility and tool specialization.
-* Initially considered [Codeium](https://github.com/Exafunction/codeium.vim) and [Windsurf](https://github.com/nicholasbishop/windsurf.vim) for AI features but they were less stable or cumbersome to configure — defaulted to Copilot for now.
-* [which-key.nvim](https://github.com/folke/which-key.nvim) is preferred over [mini.clue](https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-clue.md) due to its beginner-friendly interface, although many recommend mini.clue for performance and minimalism. Both are available but only which-key is exposed in the profile for now.
+### 🚀 Performance
+- [ ] Lazy load plugins with `lazy.nvim` to reduce startup time.
+- [ ] Improve auto-completion performance 
 
----
+### 🧩 Features
+- [ ] Add [oil](https://github.com/stevearc/oil.nvim/blob/master/doc/oil.txt) for file management in the buffer.
+- [ ] Add [mapple](https://github.com/Forest-nvim/maple.nvim) for note taking.
+- [ ] Add [autopairs](https://github.com/windwp/nvim-autopairs) for auto-pairing characters.
+- [ ] Add [spider](https://github.com/chrisgrieser/nvim-spider) for better text navigation.
+- [ ] Add [todo-comments](https://github.com/folke/todo-comments.nvim).
 
-## 🧩 Nix Configuration
-
-Your `home.nix` user profile can personal add-ons over the default neovim setup:
-
-```nix
-# Neovim
-custom.neovim = {
-  enable = true;
-
-  # Example: Add extra plugins
-  #extraPlugins = with pkgs.vimPlugins; [
-  #  catppuccin-nvim
-  #];
-
-  # Example: Add extra Lua config
-  #extraLuaConfig = ''
-  #  vim.cmd("colorscheme catppuccin")
-  #  require("catppuccin").setup({})
-  #'';
-};
-```
-
-The module can be imported and configured in the `home.nix` under the profile directory in the user profile path [`/profile/user/`](https://github.com/adhityaravi/fire-flake/tree/main/fire-flake/profiles/users)
-
-While this is a flexibility I want to have, I only intend to use it for enabling or disabling certain plugins provided by the fire-flake falvored neovim setup. But, it still allows entire neovim configurations from home.nix.
+### 🎨 UIUX
+- [ ] Add [colorizer](https://github.com/catgoose/nvim-colorizer.lua) for visualizing colors in code.
+- [ ] Add [conform](https://github.com/stevearc/conform.nvim) for better formatting.
+- [ ] Add [indent-blankline](https://github.com/lukas-reineke/indent-blankline.nvim) for showing indentation guides.
 
 ---
 
 ## 💭 Final Notes
 
 Some suggest this is too many plugins; others say it's not enough. For now, this setup is tuned for personal comfort and will evolve over time as preferences change.
+
+Many parts of this will raise the comment "but youre re-building the wheel" and yes, I might be doing that to learn wtf is going on or to maybe compensate some disadvantages of a static configuration model.
 
