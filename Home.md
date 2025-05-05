@@ -109,6 +109,23 @@ home-manager --impure switch --flake .#default
 
 The `--impure` flag is necessary because the `home-manager` command needs to access the `$USER` environment variable, which tarnishes the purity of the flake. But meh, I don't specifically care about purity as this allows some automation. You can read more about the `--impure` flage [here](https://nix-community.github.io/home-manager/index.html#sec-flakes-impure)
 
+---
+
+## Roadmap
+
+- [x] Modular user-level Home Manager setup
+- [x] fire-flake-config repository for private configuration
+- [ ] Make flake accessible directly through github without local cloning
+- [ ] Extend available programs for a ready-out-of-bag setup
+    - [x] Git
+    - [x] Neovim
+    - [ ] kitty
+    - [ ] fish
+    - [ ] starship
+- [ ] Devshells
+- [ ] Secrets management with sops-nix
+- [ ] NixOS full system configuration
+- [ ] Bootstrap flow for system setup
 
 ---
 
