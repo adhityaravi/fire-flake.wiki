@@ -331,9 +331,11 @@ Refer to each plugin's documentation for advanced configuration and troubleshoot
 
 ### 🚀 Performance
 - [ ] Lazy load plugins with `lazy.nvim` to reduce startup time.
-- [ ] Improve auto-completion performance 
+- [ ] Organize plugin imports in `init.lua`.
+- [ ] Improve auto-completion performance. 
 
 ### 🧩 Features
+- [ ] Make selected plugins (TBD) optional for users to enable/disable in `home.nix`.
 - [ ] Add [oil](https://github.com/stevearc/oil.nvim/blob/master/doc/oil.txt) for file management in the buffer.
 - [ ] Add [mapple](https://github.com/Forest-nvim/maple.nvim) for note taking.
 - [ ] Add [autopairs](https://github.com/windwp/nvim-autopairs) for auto-pairing characters.
@@ -344,6 +346,9 @@ Refer to each plugin's documentation for advanced configuration and troubleshoot
 - [ ] Add [colorizer](https://github.com/catgoose/nvim-colorizer.lua) for visualizing colors in code.
 - [ ] Add [conform](https://github.com/stevearc/conform.nvim) for better formatting.
 - [ ] Add [indent-blankline](https://github.com/lukas-reineke/indent-blankline.nvim) for showing indentation guides.
+
+### Refactors
+- [ ] Group plugins by functionality for better organization.
 
 ---
 
