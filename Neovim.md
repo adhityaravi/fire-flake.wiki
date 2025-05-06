@@ -1,8 +1,8 @@
-Neovim configured to be beatiful with feature-rich plugins and a focus on usability. This setup is designed to be beginner-friendly while still providing advanced features for experienced users. 
+Neovim configured to be beautiful with feature-rich plugins and a focus on usability. This setup is designed to be beginner-friendly while still providing advanced features for experienced users. 
 
-Right off the bat, this setup doesnt use any dynamic package managers to install packages but rather. Maybe this is already clear from the philosophy behind `flakes` - This is to make sure the config is entirely declarative and **pure** according to `nix`. So similar to other modern Neovim configs, you can update the upstream to update all the plugins but unsimilar to others, you have to do it via Nix Home-Manager.  
+Right off the bat, this setup doesnt use any dynamic package managers to install packages but rather `nixpkgs` and [NUR](https://github.com/adhityaravi/nur-packages). Maybe this is already clear from the philosophy behind `flakes` - This is to make sure the config is entirely declarative, reproducible and **pure** according to `nix`. So similar to other modern Neovim configs, you can update the upstream to update all the plugins but unsimilar to others, you have to do it via Nix Home-Manager.
 
-That said, I use the `import` functionality of [`lazy.nvim`](https://github.com/folke/lazy.nvim) to lazy load the plugins. So `lazy.nvim` can be used to add your own flavors without having to wait for upstream changes. This, ofcourse, means you main these and not `fire-flake`. 
+That said, I plan to use the `import` functionality of [`lazy.nvim`](https://github.com/folke/lazy.nvim) to lazy load the plugins. So `lazy.nvim` can be used to add your own flavors without having to wait for upstream changes. This, ofcourse, means you main these and not `fire-flake`. And it will tarnish your Neovim setup from being nix pure. 
 
 Some cool and well-maintained Neovim configs that inspire me - 
 

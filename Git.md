@@ -60,6 +60,6 @@ These default Git command aliases are available:
 
 ### Related Resources
 
-* [`.Neovim.md`](./.Neovim.md) – for git integrations in Neovim.
+* [`Neovim.md`](./.Neovim.md) – for git integrations in Neovim.
 * [`Home.md`](./Home.md) – instructions for setting secure user variables like Git name/email.
 

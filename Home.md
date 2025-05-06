@@ -6,6 +6,10 @@ This wiki documents the design, structure, and usage of the fire-flake system, a
 
 ## ⚙️ Design Philosophy
 
+> ℹ️ **Info**
+>
+> Currently I am more focused on user level configurations via Home Manager.
+
 ### Modular by Default
 
 fire-flake is desingned around **high modularity**, making it easy to:
